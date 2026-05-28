@@ -39,6 +39,14 @@ export const projects = [
     ],
   },
   {
+    slug: "alwen",
+    title: "Alwen",
+    category: "Plataforma web / cotización y e-learning",
+    challenge: "El cliente necesitaba una web donde los usuarios pudieran cotizar cursos, auditorías y asesorías de forma clara, además de publicar productos a la venta en un apartado tipo catálogo. El reto era ordenar la oferta, guiar al usuario al siguiente paso y preparar el flujo para compra y entrega del curso.",
+    solution: "Diseñamos y maquetamos una experiencia enfocada en conversión: páginas de servicios con CTAs de cotización, un módulo para listado de productos y un flujo pensado para compra de cursos. Para la parte de capacitación, se contempló la aplicación automática del curso al usuario y la generación de constancias para validar y certificar participantes.",
+    result: "Alwen obtuvo una plataforma lista para presentar su oferta completa (servicios y productos) y convertir visitas en solicitudes de cotización. Además, el sitio quedó planteado para escalar a un modelo de cursos con compra, acceso y emisión de constancias, elevando la credibilidad y la trazabilidad de la capacitación.",
+  },
+  {
     slug: "punto-de-venta-abarrotes",
     title: "Punto de Venta para Abarrotes",
     category: "Aplicación web / operación comercial",
