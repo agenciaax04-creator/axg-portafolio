@@ -26,6 +26,14 @@ export const projects = [
     ],
   },
   {
+    slug: "aire-residencial",
+    title: "Aire Residencial",
+    category: "Landing page / servicios",
+    challenge: "El cliente necesitaba una landing clara y confiable para presentar sus trabajos de instalación y mantenimiento de aires acondicionados, además de comunicar promociones sin saturar al usuario ni perder credibilidad.",
+    solution: "Diseñamos una landing mobile-first con jerarquía visual fuerte, secciones de trabajos realizados, bloque de promociones por equipo y llamadas a la acción visibles para solicitar cotización. La maquetación se optimizó para carga rápida y lectura inmediata.",
+    result: "La marca obtuvo un sitio listo para campañas y compartir por WhatsApp, con una presentación más profesional de su servicio y una ruta directa para convertir visitas en solicitudes de cotización.",
+  },
+  {
     slug: "punto-de-venta-abarrotes",
     title: "Punto de Venta para Abarrotes",
     category: "Aplicación web / operación comercial",
