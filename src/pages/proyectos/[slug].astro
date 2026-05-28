@@ -55,10 +55,10 @@ const galleryImages = project.images ?? [];
           <div class="grid grid-cols-2 gap-4">
             {
               secondImage ? (
-                <button type="button" class="group/image block w-full text-left" data-gallery-open data-gallery-index="1" aria-label={`Ver segunda captura de ${project.title}`}>
+                <button type="button" class="group/image block w-full text-left" data-gallery-open data-gallery-index="1" aria-label={`Ver captura 02 de ${project.title}`}>
                   <img
                     src={secondImage}
-                    alt={`${project.title} - menú`}
+                    alt={`${project.title} - captura 02`}
                     class="w-full rounded-2xl border border-white/10 bg-white object-contain transition-transform duration-300 group-hover/image:scale-[1.01]"
                     loading="lazy"
                   />
@@ -71,10 +71,10 @@ const galleryImages = project.images ?? [];
             }
             {
               thirdImage ? (
-                <button type="button" class="group/image block w-full text-left" data-gallery-open data-gallery-index="2" aria-label={`Ver tercera captura de ${project.title}`}>
+                <button type="button" class="group/image block w-full text-left" data-gallery-open data-gallery-index="2" aria-label={`Ver captura 03 de ${project.title}`}>
                   <img
                     src={thirdImage}
-                    alt={`${project.title} - ubicación`}
+                    alt={`${project.title} - captura 03`}
                     class="w-full rounded-2xl border border-white/10 bg-white object-contain transition-transform duration-300 group-hover/image:scale-[1.01]"
                     loading="lazy"
                   />
