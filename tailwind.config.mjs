@@ -5,13 +5,13 @@ export default {
     extend: {
       colors: {
         ax: {
-          void: "#05070d",
-          deep: "#0a0f1f",
-          space: "#0d1430",
-          gold: "#D59F0F",
-          goldSoft: "#E8B838",
-          blue: "#003D64",
-          blueHi: "#2B338C",
+          void: "#050b16",
+          deep: "#0a1a2f",
+          space: "#0a1a2f",
+          gold: "#d4af57",
+          goldSoft: "#e2c47a",
+          blue: "#0a1a2f",
+          blueHi: "#123050",
         },
       },
       fontFamily: {
@@ -27,7 +27,7 @@ export default {
           "sans-serif",
         ],
         display: [
-          "Space Grotesk",
+          "Archivo",
           "Inter",
           "ui-sans-serif",
           "system-ui",

@@ -41,10 +41,11 @@ export const projects = [
   {
     slug: "alwen",
     title: "Alwen",
-    category: "Plataforma web / cotización y e-learning",
-    challenge: "El cliente necesitaba una web donde los usuarios pudieran cotizar cursos, auditorías y asesorías de forma clara, además de publicar productos a la venta en un apartado tipo catálogo. El reto era ordenar la oferta, guiar al usuario al siguiente paso y preparar el flujo para compra y entrega del curso.",
-    solution: "Diseñamos y maquetamos una experiencia enfocada en conversión: páginas de servicios con CTAs de cotización, un módulo para listado de productos y un flujo pensado para compra de cursos. Para la parte de capacitación, se contempló la aplicación automática del curso al usuario y la generación de constancias para validar y certificar participantes.",
-    result: "Alwen obtuvo una plataforma lista para presentar su oferta completa (servicios y productos) y convertir visitas en solicitudes de cotización. Además, el sitio quedó planteado para escalar a un modelo de cursos con compra, acceso y emisión de constancias, elevando la credibilidad y la trazabilidad de la capacitación.",
+    category: "Sitio web / catálogo y redes sociales",
+    challenge: "Alwen necesitaba empezar su presencia digital desde cero y ordenar su oferta de productos, servicios y fichas técnicas para que los clientes pudieran consultar la información y solicitar cotizaciones.",
+    solution: "Creamos el sitio alwen.com.mx con catálogo de 33 productos, 26 fichas técnicas en HTML, URLs limpias para SEO e identidad digital. También configuramos cinco redes sociales para mantener consistencia en los canales de contacto.",
+    result: "Alwen cuenta con un sitio funcional para consultar productos y sus especificaciones, una base optimizada para buscadores y cinco perfiles sociales configurados para atender clientes.",
+    website: "https://alwen.com.mx",
     images: [
       "/projects/alwen-landing.png",
       "/projects/alwen-cotizacion.png",
@@ -68,7 +69,7 @@ export const projects = [
     slug: "deamsys-catalogo-industrial",
     title: "DEAMSYS",
     category: "Catálogo web / sector industrial",
-    challenge: "DEAMSYS necesitaba una presencia digital tipo catálogo para presentar equipos industriales, de medición y de seguridad a clientes de Villahermosa y Aguascalientes, sin manejar venta directa en línea, pero facilitando solicitudes de cotización claras y rápidas.",
+    challenge: "DEAMSYS necesitaba una presencia digital tipo catálogo para presentar equipos industriales, de medición y de seguridad a sus clientes, sin manejar venta directa en línea, pero facilitando solicitudes de cotización claras y rápidas.",
     solution: "Diseñamos y maquetamos una web estilo catálogo con navegación por productos y servicios, fichas visuales, llamadas a cotización y contacto directo. La experiencia se enfocó en transmitir confianza industrial, ordenar el portafolio y guiar al usuario hacia una solicitud comercial.",
     result: "La empresa obtuvo una plataforma profesional para mostrar su oferta, atender prospectos regionales y convertir visitas en oportunidades de cotización sin depender de un e-commerce completo.",
     images: [

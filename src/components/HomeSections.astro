@@ -1,93 +1,103 @@
 ---
-const pillars = [
-  {
-    icon: "💡",
-    title: "Descubrimiento",
-    text: "Analizamos tu modelo de negocio para encontrar oportunidades reales de crecimiento digital.",
-  },
-  {
-    icon: "▣",
-    title: "Diseño UX/UI",
-    text: "Creamos interfaces sólidas que guían al usuario hacia la conversión de forma orgánica y estética.",
-  },
-  {
-    icon: "🚀",
-    title: "Optimización",
-    text: "Cuidamos el rendimiento para asegurar una experiencia rápida, estable y confiable en cualquier dispositivo.",
-  },
-];
+import { projects } from "@/data/projects";
 
-const tech = [
-  ["Astro / Frontend", "Avanzado"],
-  ["Tailwind CSS / UI", "Avanzado"],
-  ["Node.js / Backend", "Experto"],
-  ["E-commerce / Conversión", "Avanzado"],
+const featuredProjects = [
+  projects.find((project) => project.slug === "alwen"),
+  projects.find((project) => project.slug === "deamsys-catalogo-industrial"),
+  projects.find((project) => project.slug === "cocina-dona-ana"),
+].filter((project) => project);
+
+const process = [
+  ["01", "Platicamos", "Revisamos tu negocio, tus clientes y qué necesitas resolver."],
+  ["02", "Definimos", "Acordamos alcance, contenido, tiempos y una cotización clara."],
+  ["03", "Diseñamos y publicamos", "Preparamos el sitio o las redes y hacemos los ajustes contigo."],
+  ["04", "Damos seguimiento", "Te entregamos todo listo y, si lo necesitas, continuamos con gestión mensual."],
 ];
 ---
 
-<section class="px-5 sm:px-8 py-20 sm:py-28">
-  <div class="mx-auto max-w-7xl rounded-[2rem] border border-white/10 bg-black/35 p-6 sm:p-10 lg:p-14">
-    <h2 class="border-l-4 border-ax-gold pl-5 font-display text-3xl sm:text-5xl font-semibold tracking-tightest uppercase">
-      Pilares de la Confianza
-    </h2>
+<section id="servicios" class="scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28">
+  <div class="mx-auto max-w-7xl">
+    <p class="text-sm font-medium text-ax-gold">Servicios</p>
+    <div class="mt-4 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+      <h2 class="max-w-3xl font-display text-3xl font-semibold tracking-tightest sm:text-5xl">
+        Lo que tu negocio necesita para verse y comunicar mejor.
+      </h2>
+      <a href="/servicios" class="shrink-0 text-sm font-medium text-ax-gold hover:text-white">Ver servicios y precios →</a>
+    </div>
+    <div class="mt-10 grid gap-5 md:grid-cols-3">
+      <article class="rounded-3xl border border-white/10 bg-ax-blue p-6 sm:p-8">
+        <p class="text-sm text-ax-gold">01</p>
+        <h3 class="mt-5 font-display text-xl font-semibold">Páginas web y catálogos</h3>
+        <p class="mt-3 leading-relaxed text-white/65">Sitios claros, adaptados a celular y pensados para presentar servicios, productos y facilitar cotizaciones.</p>
+      </article>
+      <article class="rounded-3xl border border-white/10 bg-ax-blue p-6 sm:p-8">
+        <p class="text-sm text-ax-gold">02</p>
+        <h3 class="mt-5 font-display text-xl font-semibold">Redes sociales desde cero</h3>
+        <p class="mt-3 leading-relaxed text-white/65">Configuración de perfiles, información del negocio, identidad visual y enlaces para que tus clientes te encuentren.</p>
+      </article>
+      <article class="rounded-3xl border border-white/10 bg-ax-blue p-6 sm:p-8">
+        <p class="text-sm text-ax-gold">03</p>
+        <h3 class="mt-5 font-display text-xl font-semibold">Gestión mensual de contenido</h3>
+        <p class="mt-3 leading-relaxed text-white/65">Diseño de publicaciones y, según el plan, programación y publicación en tus redes sociales.</p>
+      </article>
+    </div>
+  </div>
+</section>
 
-    <div class="mt-12 grid gap-6 md:grid-cols-3">
-      {pillars.map((pillar) => (
-        <article class="rounded-3xl border border-white/10 bg-white/[0.04] p-8 text-center">
-          <div class="text-4xl text-ax-gold">{pillar.icon}</div>
-          <h3 class="mt-7 font-display text-xl font-semibold">{pillar.title}</h3>
-          <p class="mt-4 text-white/65 leading-relaxed">{pillar.text}</p>
-        </article>
+<section id="proyectos" class="scroll-mt-24 border-y border-white/10 bg-[#071222] px-5 py-20 sm:px-8 sm:py-28">
+  <div class="mx-auto max-w-7xl">
+    <p class="text-sm font-medium text-ax-gold">Proyectos destacados</p>
+    <div class="mt-4 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+      <h2 class="max-w-3xl font-display text-3xl font-semibold tracking-tightest sm:text-5xl">
+        Trabajo real para negocios y organizaciones.
+      </h2>
+      <a href="/proyectos" class="shrink-0 text-sm font-medium text-ax-gold hover:text-white">Explorar todos los proyectos →</a>
+    </div>
+    <div class="mt-10 grid gap-5 md:grid-cols-3">
+      {featuredProjects.map((project) => (
+        <a href={`/proyectos/${project.slug}`} class="group overflow-hidden rounded-3xl border border-white/10 bg-ax-blue transition-colors hover:border-ax-gold/60">
+          {project.images?.[0] && (
+            <div class="image-protection aspect-[4/3]">
+              <img src={project.images[0]} alt={`${project.title} - vista previa`} loading="lazy" draggable="false" class="h-full w-full object-cover" />
+            </div>
+          )}
+          <div class="p-5">
+            <p class="text-xs font-medium uppercase tracking-wide text-ax-gold">{project.category}</p>
+            <h3 class="mt-2 font-display text-xl font-semibold text-white group-hover:text-ax-gold">{project.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-white/65">{project.challenge}</p>
+            <span class="mt-5 inline-block text-sm font-medium text-white">Ver caso y galería →</span>
+          </div>
+        </a>
       ))}
     </div>
   </div>
 </section>
 
-<section class="px-5 sm:px-8 py-20 sm:py-28">
+<section class="px-5 py-20 sm:px-8 sm:py-28">
   <div class="mx-auto max-w-7xl">
-    <h2 class="border-l-4 border-ax-gold pl-5 font-display text-3xl sm:text-5xl font-semibold tracking-tightest">
-      Excelencia Técnica
+    <p class="text-sm font-medium text-ax-gold">Cómo trabajamos</p>
+    <h2 class="mt-4 max-w-3xl font-display text-3xl font-semibold tracking-tightest sm:text-5xl">
+      Un proceso directo, de la primera plática a la entrega.
     </h2>
-
-    <div class="mt-12 grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-center">
-      <div class="overflow-hidden rounded-3xl border border-white/10">
-        <table class="w-full text-left text-sm sm:text-base">
-          <thead class="bg-white/[0.06] text-ax-gold">
-            <tr>
-              <th class="px-5 py-4 font-semibold">Tecnología</th>
-              <th class="px-5 py-4 font-semibold">Nivel de Dominio</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-white/10 text-white/70">
-            {tech.map(([name, level]) => (
-              <tr>
-                <td class="px-5 py-4">{name}</td>
-                <td class="px-5 py-4 text-ax-gold">{level}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      <div class="aspect-[16/10] rounded-3xl border border-white/10 bg-[radial-gradient(circle_at_30%_20%,rgba(213,159,15,0.22),transparent_30%),linear-gradient(135deg,rgba(0,61,100,0.7),rgba(5,7,13,0.95))] p-8 grid place-items-center">
-        <div class="text-center">
-          <p class="text-xs uppercase tracking-[0.28em] text-ax-gold">Stack escalable</p>
-          <p class="mt-4 font-display text-3xl sm:text-4xl font-semibold">Velocidad, estabilidad y diseño premium.</p>
-        </div>
-      </div>
-    </div>
+    <ol class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {process.map(([number, title, description]) => (
+        <li class="rounded-3xl border border-white/10 bg-ax-blue p-6">
+          <span class="font-display text-sm font-semibold text-ax-gold">{number}</span>
+          <h3 class="mt-5 font-display text-xl font-semibold">{title}</h3>
+          <p class="mt-3 text-sm leading-relaxed text-white/65">{description}</p>
+        </li>
+      ))}
+    </ol>
   </div>
 </section>
 
-<section class="px-5 sm:px-8 py-20 sm:py-28">
-  <div class="mx-auto max-w-5xl text-center">
-    <h2 class="border-l-4 border-ax-gold pl-5 text-left font-display text-3xl sm:text-5xl font-semibold tracking-tightest">
-      La Voz de la Experiencia
-    </h2>
-
-    <blockquote class="mt-16 text-2xl sm:text-4xl italic leading-relaxed text-white/90">
-      “Agencia AX no solo diseñó nuestra web, transformó nuestra manera de vender online. Su visión estratégica es lo que los diferencia de cualquier otro estudio.”
-    </blockquote>
-    <p class="mt-8 text-white/55">— Director de Marketing, Tech Corp Global</p>
+<section class="px-5 pb-24 sm:px-8 sm:pb-32">
+  <div class="mx-auto flex max-w-7xl flex-col gap-6 rounded-3xl border border-white/10 bg-ax-blue p-7 sm:p-12 md:flex-row md:items-center md:justify-between">
+    <div>
+      <p class="text-sm font-medium text-ax-gold">Agencia AX</p>
+      <h2 class="mt-3 max-w-2xl font-display text-3xl font-semibold tracking-tightest sm:text-4xl">Cuéntame qué necesita tu negocio.</h2>
+      <p class="mt-3 text-white/65">Te respondo por WhatsApp para conocer el proyecto y preparar una cotización.</p>
+    </div>
+    <a href="https://wa.me/529933947337?text=Hola%20Agencia%20AX%2C%20quiero%20una%20cotizaci%C3%B3n" target="_blank" rel="noopener noreferrer" class="inline-flex h-12 shrink-0 items-center justify-center rounded-full bg-ax-gold px-7 text-sm font-semibold text-ax-void hover:bg-ax-goldSoft">Cotizar por WhatsApp</a>
   </div>
 </section>

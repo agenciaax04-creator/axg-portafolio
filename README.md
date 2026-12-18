@@ -12,8 +12,8 @@ Paleta de marca (Tailwind: ax.*)
 --------------------------------
 - ax.void     #05070d   Fondo más profundo
 - ax.deep     #0a0f1f   Fondo intermedio
-- ax.gold     #D59F0F   Acento principal (CTA, destellos)
-- ax.goldSoft #E8B838   Hover dorado
+- ax.gold     #D4AF57   Acento principal (CTA y enlaces)
+- ax.goldSoft #E2C47A   Hover dorado
 - ax.blue     #003D64   Tarjetas / secciones
 - ax.blueHi   #2B338C   Contraste alto
 

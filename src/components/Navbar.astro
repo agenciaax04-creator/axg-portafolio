@@ -1,37 +1,31 @@
 ---
 import LogoMark from "@/components/LogoMark.astro";
 
-interface Props {
-  showHome?: boolean;
-}
-
-const { showHome = false } = Astro.props;
-
 const NAV_LINKS = [
-  ...(showHome ? [{ href: "/", label: "Inicio" }] : []),
+  { href: "/", label: "Inicio" },
   { href: "/servicios", label: "Servicios" },
   { href: "/proyectos", label: "Proyectos" },
+  { href: "/servicios#precios", label: "Precios" },
   { href: "/contacto", label: "Contacto" },
 ];
 ---
 
 <header
-  class="fixed top-0 inset-x-0 z-50 border-b border-white/5 bg-ax-void/70 backdrop-blur-md"
+  data-auto-hide-navbar
+  class="fixed inset-x-0 top-0 z-50 border-b-0 bg-transparent transition-transform duration-300 ease-in-out will-change-transform"
 >
   <nav
-    class="relative mx-auto max-w-7xl px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4"
+    class="relative mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:h-20 sm:gap-4 sm:px-8"
     aria-label="Navegación principal"
   >
-    <!-- Marca: isotipo oficial + wordmark -->
-    <a href="/" class="flex items-center gap-3 group" aria-label="Agencia AX - Inicio">
-      <LogoMark class="h-11 w-11 sm:h-12 sm:w-12" imageClass="h-[120%] w-[120%]" />
-      <span class="font-display tracking-tightest text-lg sm:text-xl font-semibold">
+    <a href="/" class="group flex shrink-0 items-center gap-2 sm:gap-3" aria-label="Agencia AX - Inicio">
+      <LogoMark class="h-8 w-8 sm:h-11 sm:w-11" imageClass="h-[120%] w-[120%]" />
+      <span class="whitespace-nowrap font-display text-base font-semibold tracking-tightest sm:text-xl">
         Agencia <span class="text-ax-gold">AX</span>
       </span>
     </a>
 
-    <!-- Enlaces (desktop) -->
-    <ul class="hidden lg:flex items-center justify-center gap-8 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+    <ul class="hidden xl:flex items-center justify-center gap-6 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
       {
         NAV_LINKS.map((l) => (
           <li>
@@ -46,15 +40,7 @@ const NAV_LINKS = [
       }
     </ul>
 
-    <!-- CTA -->
-    <a
-      href="/contacto"
-      class="hidden lg:inline-flex items-center justify-center h-10 sm:h-11 px-4 sm:px-5 rounded-full text-sm font-medium bg-ax-gold text-ax-void hover:bg-ax-goldSoft shadow-goldGlow transition-colors"
-    >
-      Cotizar
-    </a>
-
-    <button type="button" id="mobile-menu-open" class="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white transition-colors hover:bg-white/[0.08] lg:hidden" aria-label="Abrir menú">
+    <button type="button" id="mobile-menu-open" class="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white transition-colors hover:bg-white/[0.08] xl:hidden" aria-label="Abrir menú">
         <span class="sr-only">Abrir menú</span>
         <span class="flex flex-col gap-1.5">
           <span class="block h-0.5 w-5 rounded-full bg-white"></span>
@@ -66,13 +52,8 @@ const NAV_LINKS = [
   </nav>
 </header>
 
-<div id="mobile-menu-overlay" class="fixed inset-0 z-[100] hidden bg-ax-void/50 backdrop-blur-md lg:hidden">
-  <aside id="mobile-menu-panel" class="absolute right-0 top-0 flex h-dvh w-[70vw] max-w-[300px] flex-col overflow-hidden border-l border-white/10 bg-ax-void shadow-2xl">
-    <div class="absolute inset-0 bg-[radial-gradient(circle_at_25%_15%,rgba(213,159,15,0.18),transparent_28%),radial-gradient(circle_at_80%_35%,rgba(244,200,74,0.12),transparent_24%),linear-gradient(180deg,rgba(0,61,100,0.28),rgba(5,7,13,0.98))]"></div>
-    <span class="ax-sparkle ax-sparkle-sm left-[18%] top-[14%]"></span>
-    <span class="ax-sparkle ax-sparkle-md left-[78%] top-[27%]"></span>
-    <span class="ax-sparkle ax-sparkle-sm left-[32%] top-[62%]"></span>
-    <span class="ax-sparkle ax-sparkle-sm left-[86%] top-[78%]"></span>
+<div id="mobile-menu-overlay" class="fixed inset-0 z-[100] hidden bg-ax-void/80 xl:hidden">
+  <aside id="mobile-menu-panel" class="absolute right-0 top-0 flex h-dvh w-[80vw] max-w-[340px] flex-col overflow-hidden border-l border-white/10 bg-ax-void">
     <div class="relative flex items-center justify-between border-b border-white/10 p-5">
       <span class="font-display text-lg font-semibold">
         Agencia <span class="text-ax-gold">AX</span>
@@ -97,6 +78,7 @@ const NAV_LINKS = [
 </div>
 
 <script is:inline>
+  const navbar = document.querySelector("[data-auto-hide-navbar]");
   const openButton = document.getElementById("mobile-menu-open");
   const closeButton = document.getElementById("mobile-menu-close");
   const overlay = document.getElementById("mobile-menu-overlay");
@@ -121,4 +103,17 @@ const NAV_LINKS = [
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeMenu();
   });
+
+  const updateNavbarVisibility = () => {
+    navbar?.classList.toggle("navbar-hidden", window.scrollY > 12);
+  };
+
+  updateNavbarVisibility();
+  window.addEventListener("scroll", updateNavbarVisibility, { passive: true });
 </script>
+
+<style>
+  .navbar-hidden {
+    transform: translateY(-100%);
+  }
+</style>

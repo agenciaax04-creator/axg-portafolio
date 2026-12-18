@@ -17,7 +17,7 @@ const galleryImages = project.images ?? [];
 
 <Layout title={`${project.title} | Agencia AX`}>
   <main class="relative min-h-screen pt-28 sm:pt-32 px-5 sm:px-8 pb-20">
-    <Navbar showHome />
+    <Navbar />
 
     <section class="mx-auto max-w-7xl">
       <a href="/proyectos" class="inline-flex items-center text-sm text-ax-gold hover:text-ax-goldSoft transition-colors">
@@ -28,26 +28,34 @@ const galleryImages = project.images ?? [];
         <div>
           <p class="text-xs uppercase tracking-[0.28em] text-ax-gold">{project.title}</p>
           <h1 class="mt-4 font-display text-4xl sm:text-6xl font-semibold tracking-tightest leading-tight">
-            Del Problema a la Solución
+            {project.slug === "alwen"
+              ? "Catálogo web y presencia digital para Alwen"
+              : project.slug === "deamsys-catalogo-industrial"
+                ? "Un catálogo industrial enfocado en cotizaciones"
+                : `Caso de ${project.title}`}
           </h1>
-          <p class="mt-5 text-white/70 text-base sm:text-lg leading-relaxed">
-            Un caso de transformación digital enfocado en estrategia, experiencia de usuario y resultados comerciales.
-          </p>
+          <p class="mt-5 text-white/70 text-base sm:text-lg leading-relaxed">{project.challenge}</p>
+          {project.slug === "alwen" && (
+            <a href="https://alwen.com.mx" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex text-sm font-medium text-ax-gold hover:text-white">
+              Visitar alwen.com.mx →
+            </a>
+          )}
         </div>
 
         <div class="grid gap-4">
           {
             mainImage ? (
-              <button type="button" class="group/image block w-full text-left" data-gallery-open data-gallery-index="0" aria-label={`Ver captura principal de ${project.title}`}>
+              <button type="button" class="image-protection group/image block w-full text-left" data-gallery-open data-gallery-index="0" aria-label={`Ver captura principal de ${project.title}`}>
                 <img
                   src={mainImage}
                   alt={`${project.title} - captura principal`}
-                  class="w-full rounded-3xl border border-white/10 bg-white object-contain transition-transform duration-300 group-hover/image:scale-[1.01]"
+                  class="w-full rounded-3xl border border-white/10 object-contain transition-transform duration-300 group-hover/image:scale-[1.01]"
                   loading="eager"
+                  draggable="false"
                 />
               </button>
             ) : (
-              <div class="aspect-[16/10] rounded-3xl border border-white/10 bg-[radial-gradient(circle_at_30%_20%,rgba(213,159,15,0.20),transparent_32%),linear-gradient(135deg,rgba(0,61,100,0.72),rgba(5,7,13,0.95))] p-6 grid place-items-center">
+              <div class="aspect-[16/10] rounded-3xl border border-white/10 bg-ax-blue p-6 grid place-items-center">
                 <span class="text-sm uppercase tracking-[0.25em] text-white/55">Captura principal</span>
               </div>
             )
@@ -55,12 +63,13 @@ const galleryImages = project.images ?? [];
           <div class="grid grid-cols-2 gap-4">
             {
               secondImage ? (
-                <button type="button" class="group/image block w-full text-left" data-gallery-open data-gallery-index="1" aria-label={`Ver captura 02 de ${project.title}`}>
+                <button type="button" class="image-protection group/image block w-full text-left" data-gallery-open data-gallery-index="1" aria-label={`Ver captura 02 de ${project.title}`}>
                   <img
                     src={secondImage}
                     alt={`${project.title} - captura 02`}
-                    class="w-full rounded-2xl border border-white/10 bg-white object-contain transition-transform duration-300 group-hover/image:scale-[1.01]"
+                    class="w-full rounded-2xl border border-white/10 object-contain transition-transform duration-300 group-hover/image:scale-[1.01]"
                     loading="lazy"
+                    draggable="false"
                   />
                 </button>
               ) : (
@@ -71,12 +80,13 @@ const galleryImages = project.images ?? [];
             }
             {
               thirdImage ? (
-                <button type="button" class="group/image block w-full text-left" data-gallery-open data-gallery-index="2" aria-label={`Ver captura 03 de ${project.title}`}>
+                <button type="button" class="image-protection group/image block w-full text-left" data-gallery-open data-gallery-index="2" aria-label={`Ver captura 03 de ${project.title}`}>
                   <img
                     src={thirdImage}
                     alt={`${project.title} - captura 03`}
-                    class="w-full rounded-2xl border border-white/10 bg-white object-contain transition-transform duration-300 group-hover/image:scale-[1.01]"
+                    class="w-full rounded-2xl border border-white/10 object-contain transition-transform duration-300 group-hover/image:scale-[1.01]"
                     loading="lazy"
+                    draggable="false"
                   />
                 </button>
               ) : (
@@ -90,18 +100,21 @@ const galleryImages = project.images ?? [];
       </div>
 
       <div class="mt-14 grid gap-5 md:grid-cols-3">
-        <article class="rounded-3xl border border-white/10 bg-white/[0.04] p-6 sm:p-8">
+        <article class="rounded-3xl border border-white/10 bg-ax-blue p-6 sm:p-8">
           <p class="text-xs uppercase tracking-[0.25em] text-ax-gold">El Reto</p>
           <p class="mt-5 text-white/70 leading-relaxed">{project.challenge}</p>
         </article>
-        <article class="rounded-3xl border border-white/10 bg-white/[0.04] p-6 sm:p-8">
+        <article class="rounded-3xl border border-white/10 bg-ax-blue p-6 sm:p-8">
           <p class="text-xs uppercase tracking-[0.25em] text-ax-gold">La Solución</p>
           <p class="mt-5 text-white/70 leading-relaxed">{project.solution}</p>
         </article>
-        <article class="rounded-3xl border border-white/10 bg-white/[0.04] p-6 sm:p-8">
+        <article class="rounded-3xl border border-white/10 bg-ax-blue p-6 sm:p-8">
           <p class="text-xs uppercase tracking-[0.25em] text-ax-gold">El Resultado</p>
           <p class="mt-5 text-white/70 leading-relaxed">{project.result}</p>
         </article>
+      </div>
+      <div class="mt-10">
+        <a href="https://wa.me/529933947337?text=Hola%20Agencia%20AX%2C%20quiero%20una%20cotizaci%C3%B3n" target="_blank" rel="noopener noreferrer" class="inline-flex h-12 items-center rounded-full bg-ax-gold px-7 text-sm font-semibold text-ax-void hover:bg-ax-goldSoft">Cotizar por WhatsApp</a>
       </div>
     </section>
 
@@ -114,7 +127,9 @@ const galleryImages = project.images ?? [];
           <button type="button" data-gallery-prev class="absolute left-3 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/15 bg-white/10 text-3xl text-white backdrop-blur transition-colors hover:bg-white/20 sm:left-6" aria-label="Imagen anterior">
             ‹
           </button>
-          <img id="project-gallery-image" src={galleryImages[0]} alt={`${project.title} ampliado`} class="mx-auto h-full max-h-[86vh] w-full max-w-6xl object-contain" />
+          <div class="image-protection mx-auto h-full max-h-[86vh] w-full max-w-6xl">
+            <img id="project-gallery-image" src={galleryImages[0]} alt={`${project.title} ampliado`} class="h-full w-full object-contain" draggable="false" />
+          </div>
           <button type="button" data-gallery-next class="absolute right-3 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/15 bg-white/10 text-3xl text-white backdrop-blur transition-colors hover:bg-white/20 sm:right-6" aria-label="Imagen siguiente">
             ›
           </button>

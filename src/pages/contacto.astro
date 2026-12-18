@@ -1,56 +1,61 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import Navbar from "@/components/Navbar.astro";
+
+const quoteUrl =
+  "https://wa.me/529933947337?text=Hola%20Agencia%20AX%2C%20quiero%20una%20cotizaci%C3%B3n";
+
+const faqs = [
+  {
+    question: "¿Cómo solicito una cotización?",
+    answer: "Escríbeme por WhatsApp y cuéntame qué hace tu negocio y qué necesitas. La cotización de una página web no tiene costo.",
+  },
+  {
+    question: "¿Pueden atender proyectos a distancia?",
+    answer: "Sí. Podemos revisar el alcance y coordinar el trabajo de forma remota.",
+  },
+  {
+    question: "¿Cómo se paga la gestión mensual?",
+    answer: "El pago es del 100% al menos 8 días antes de la entrega mensual. No hay contratos forzosos.",
+  },
+  {
+    question: "¿Puedo contratar solo una página web o configurar mis redes?",
+    answer: "Sí. Puedes solicitar una página o catálogo web, el setup de redes sociales o gestión mensual de contenido, según lo que necesites.",
+  },
+];
 ---
 
-<Layout title="Contacto | Agencia AX">
-  <main class="relative min-h-screen pt-28 sm:pt-32 px-5 sm:px-8 pb-20">
-    <Navbar showHome />
-
-    <section class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-      <div>
-        <div>
-          <p class="text-xs uppercase tracking-[0.28em] text-ax-gold">Contacto</p>
-          <h1 class="mt-4 font-display text-4xl sm:text-6xl font-semibold tracking-tightest leading-tight">
-            Cuéntanos qué quieres construir.
-          </h1>
-          <p class="mt-5 text-white/70 text-base sm:text-lg leading-relaxed">
-            Este formulario visual está preparado para cotizaciones de sitios web, e-commerce y aplicaciones a medida.
-          </p>
-        </div>
+<Layout title="Contacto | Agencia AX" description="Contacta a Agencia AX para cotizar una página web o redes sociales.">
+  <main class="min-h-screen px-5 pb-24 pt-28 sm:px-8 sm:pt-36">
+    <Navbar />
+    <section class="mx-auto max-w-7xl">
+      <div class="max-w-3xl">
+        <p class="text-sm font-medium text-ax-gold">Contacto</p>
+        <h1 class="mt-4 font-display text-4xl font-semibold leading-tight tracking-tightest sm:text-6xl">Platiquemos de lo que necesita tu negocio.</h1>
+        <p class="mt-5 text-base leading-relaxed text-white/70 sm:text-lg">Cuéntanos qué necesita tu negocio y te proponemos la mejor forma de llevar tu página web o tus redes sociales, sin complicaciones.</p>
+        <a href={quoteUrl} target="_blank" rel="noopener noreferrer" class="mt-8 inline-flex h-12 items-center rounded-full bg-ax-gold px-7 text-sm font-semibold text-ax-void hover:bg-ax-goldSoft">Cotizar por WhatsApp</a>
       </div>
 
-      <form class="rounded-3xl border border-white/10 bg-ax-blue/30 p-5 sm:p-8 shadow-goldGlow">
-        <div class="grid gap-5 sm:grid-cols-2">
-          <label class="block">
-            <span class="text-sm text-white/70">Nombre</span>
-            <input class="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-ax-void/70 px-4 text-white outline-none transition-colors focus:border-ax-gold focus:ring-1 focus:ring-ax-gold" type="text" placeholder="Tu nombre" />
-          </label>
-          <label class="block">
-            <span class="text-sm text-white/70">Email</span>
-            <input class="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-ax-void/70 px-4 text-white outline-none transition-colors focus:border-ax-gold focus:ring-1 focus:ring-ax-gold" type="email" placeholder="correo@empresa.com" />
-          </label>
-        </div>
+      <div class="mt-12 max-w-xl">
+        <a href={quoteUrl} target="_blank" rel="noopener noreferrer" class="block rounded-3xl border border-white/10 bg-ax-blue p-6 sm:p-8">
+          <p class="text-sm text-white/60">WhatsApp</p>
+          <p class="mt-2 font-display text-2xl font-semibold text-white">993 394 7337</p>
+          <span class="mt-4 inline-block text-sm font-medium text-ax-gold">Enviar mensaje →</span>
+        </a>
+      </div>
+    </section>
 
-        <label class="mt-5 block">
-          <span class="text-sm text-white/70">Tipo de proyecto</span>
-          <select class="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-ax-void/70 px-4 text-white outline-none transition-colors focus:border-ax-gold focus:ring-1 focus:ring-ax-gold">
-            <option>Diseño y maquetación</option>
-            <option>E-commerce</option>
-            <option>Desarrollo de app</option>
-            <option>Otro</option>
-          </select>
-        </label>
-
-        <label class="mt-5 block">
-          <span class="text-sm text-white/70">Mensaje</span>
-          <textarea class="mt-2 min-h-36 w-full rounded-2xl border border-white/10 bg-ax-void/70 px-4 py-3 text-white outline-none transition-colors focus:border-ax-gold focus:ring-1 focus:ring-ax-gold" placeholder="Describe brevemente tu idea"></textarea>
-        </label>
-
-        <button class="mt-6 inline-flex h-12 w-full items-center justify-center rounded-full bg-ax-gold px-7 text-sm font-semibold text-ax-void shadow-goldGlow transition-colors hover:bg-ax-goldSoft sm:w-auto" type="button">
-          Enviar solicitud
-        </button>
-      </form>
+    <section class="mx-auto mt-24 max-w-5xl">
+      <p class="text-sm font-medium text-ax-gold">Preguntas frecuentes</p>
+      <h2 class="mt-4 font-display text-3xl font-semibold tracking-tightest sm:text-4xl">Antes de empezar</h2>
+      <div class="mt-8 divide-y divide-white/10 border-y border-white/10">
+        {faqs.map((faq) => (
+          <details class="py-5">
+            <summary class="cursor-pointer font-semibold text-white">{faq.question}</summary>
+            <p class="mt-3 max-w-3xl leading-relaxed text-white/65">{faq.answer}</p>
+          </details>
+        ))}
+      </div>
     </section>
   </main>
 </Layout>

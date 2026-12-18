@@ -6,30 +6,33 @@ import { projects } from "@/data/projects";
 
 <Layout title="Proyectos | Agencia AX">
   <main class="relative min-h-screen pt-28 sm:pt-32 px-5 sm:px-8 pb-20">
-    <Navbar showHome />
+    <Navbar />
 
     <section class="mx-auto max-w-7xl">
       <div class="max-w-3xl">
         <p class="text-xs uppercase tracking-[0.28em] text-ax-gold">Proyectos</p>
         <h1 class="mt-4 font-display text-4xl sm:text-6xl font-semibold tracking-tightest leading-tight">
-          Galería visual para trabajos de alto impacto.
+          Proyectos web con objetivos claros.
         </h1>
         <p class="mt-5 text-white/70 text-base sm:text-lg leading-relaxed">
-          Espacios listos para capturas, mockups o previews de sitios web y aplicaciones creadas por Agencia AX.
+          Casos de negocios y organizaciones que necesitaban presentar mejor sus servicios, productos o herramientas.
         </p>
       </div>
 
       <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {projects.map((project) => (
-          <a href={`/proyectos/${project.slug}`} class="group overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] transition-colors hover:border-ax-gold/45">
+          <a href={`/proyectos/${project.slug}`} class="group overflow-hidden rounded-3xl border border-white/10 bg-ax-blue transition-colors hover:border-ax-gold/45">
             {
               project.images?.[0] ? (
-                <img
-                  src={project.images[0]}
-                  alt={`${project.title} - portada`}
-                  class="w-full rounded-t-3xl object-contain ring-1 ring-inset ring-ax-gold/15 transition-transform duration-300 group-hover:scale-[1.02]"
-                  loading="lazy"
-                />
+                <div class="image-protection aspect-[4/3]">
+                  <img
+                    src={project.images[0]}
+                    alt={`${project.title} - vista previa`}
+                    class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                    loading="lazy"
+                    draggable="false"
+                  />
+                </div>
               ) : (
                 <div class="aspect-[4/3] bg-ax-blue/45 ring-1 ring-inset ring-ax-gold/15 grid place-items-center">
                   <span class="text-sm uppercase tracking-[0.25em] text-white/45">Caso</span>

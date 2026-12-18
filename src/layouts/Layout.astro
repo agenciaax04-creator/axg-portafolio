@@ -1,6 +1,5 @@
 ---
 import "@/styles/global.css";
-import GoldSparkles from "@/components/GoldSparkles.astro";
 import WhatsAppButton from "@/components/WhatsAppButton.astro";
 
 interface Props {
@@ -9,8 +8,8 @@ interface Props {
 }
 
 const {
-  title = "Agencia AX | Desarrollo Web a Medida",
-  description = "Agencia AX transforma negocios con código a medida: diseño, e-commerce y desarrollo de apps de alto rendimiento.",
+  title = "Agencia AX | Páginas web y redes sociales",
+  description = "Páginas web, catálogos y gestión de redes sociales para negocios. Cotiza con Agencia AX.",
 } = Astro.props;
 ---
 
@@ -19,27 +18,52 @@ const {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#05070d" />
+    <meta name="theme-color" content="#050b16" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
 
-    <!-- Open Graph mínimo -->
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
 
-    <!-- Tipografías: Inter (UI) + Space Grotesk (display) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
   <body class="font-sans antialiased text-white selection:bg-ax-gold/40">
-    <GoldSparkles />
     <slot />
+    <footer class="border-t border-white/10 px-5 py-6 text-center text-sm text-white/60 sm:px-8">
+      © 2026 Agencia AX
+    </footer>
     <WhatsAppButton />
+    <script is:inline>
+      const disableDragging = (root = document) => {
+        if (root instanceof HTMLImageElement) root.setAttribute("draggable", "false");
+        root.querySelectorAll("img").forEach((image) => {
+          image.setAttribute("draggable", "false");
+        });
+      };
+
+      disableDragging();
+      document.addEventListener("contextmenu", (event) => {
+        if (event.target instanceof Element && event.target.closest("img, .image-protection")) {
+          event.preventDefault();
+        }
+      });
+      document.addEventListener("dragstart", (event) => {
+        if (event.target instanceof HTMLImageElement) event.preventDefault();
+      });
+      new MutationObserver((mutations) => {
+        mutations.forEach((mutation) => {
+          mutation.addedNodes.forEach((node) => {
+            if (node instanceof Element) disableDragging(node);
+          });
+        });
+      }).observe(document.documentElement, { childList: true, subtree: true });
+    </script>
   </body>
 </html>
