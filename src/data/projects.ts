@@ -72,6 +72,7 @@ export const projects = [
     challenge: "DEAMSYS necesitaba una presencia digital tipo catálogo para presentar equipos industriales, de medición y de seguridad a sus clientes, sin manejar venta directa en línea, pero facilitando solicitudes de cotización claras y rápidas.",
     solution: "Diseñamos y maquetamos una web estilo catálogo con navegación por productos y servicios, fichas visuales, llamadas a cotización y contacto directo. La experiencia se enfocó en transmitir confianza industrial, ordenar el portafolio y guiar al usuario hacia una solicitud comercial.",
     result: "La empresa obtuvo una plataforma profesional para mostrar su oferta, atender prospectos regionales y convertir visitas en oportunidades de cotización sin depender de un e-commerce completo.",
+    website: "https://deamsys.com",
     images: [
       "/projects/deamsys-industria.png",
       "/projects/deamsys-catalogo.png",

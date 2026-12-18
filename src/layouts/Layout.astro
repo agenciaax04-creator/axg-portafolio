@@ -1,5 +1,6 @@
 ---
 import "@/styles/global.css";
+import LogoMark from "@/components/LogoMark.astro";
 import WhatsAppButton from "@/components/WhatsAppButton.astro";
 
 interface Props {
@@ -36,8 +37,36 @@ const {
   </head>
   <body class="font-sans antialiased text-white selection:bg-ax-gold/40">
     <slot />
-    <footer class="border-t border-white/10 px-5 py-6 text-center text-sm text-white/60 sm:px-8">
-      © 2026 Agencia AX
+    <footer class="rounded-t-[2rem] bg-[#0a1a2f] px-5 pb-28 pt-10 sm:px-8 sm:pb-32 sm:pt-14">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid gap-8 sm:grid-cols-[1fr_auto] sm:items-center">
+          <div class="max-w-xl">
+            <a href="/" class="inline-flex items-center gap-3" aria-label="Agencia AX - Inicio">
+              <LogoMark class="h-10 w-10" />
+              <span class="font-display text-xl font-semibold tracking-tightest">
+                Agencia <span class="text-ax-gold">AX</span>
+              </span>
+            </a>
+            <p class="mt-4 leading-relaxed text-white/65">
+              Páginas web, catálogos y redes sociales para negocios que quieren clientes, no solo visitas.
+            </p>
+          </div>
+          <div>
+            <h2 class="text-sm font-semibold text-ax-gold">Contacto</h2>
+            <a
+              href="https://wa.me/529933947337"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-2 inline-flex text-white/75 transition-colors hover:text-ax-gold"
+            >
+              WhatsApp 993 394 7337
+            </a>
+          </div>
+        </div>
+        <div class="mt-8 border-t border-white/10 pt-5 text-center text-sm text-white/55">
+          © 2026 Agencia AX. Todos los derechos reservados.
+        </div>
+      </div>
     </footer>
     <WhatsAppButton />
     <script is:inline>

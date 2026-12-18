@@ -35,9 +35,9 @@ const galleryImages = project.images ?? [];
                 : `Caso de ${project.title}`}
           </h1>
           <p class="mt-5 text-white/70 text-base sm:text-lg leading-relaxed">{project.challenge}</p>
-          {project.slug === "alwen" && (
-            <a href="https://alwen.com.mx" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex text-sm font-medium text-ax-gold hover:text-white">
-              Visitar alwen.com.mx →
+          {project.website && (
+            <a href={project.website} target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex text-sm font-medium text-ax-gold hover:text-white">
+              Visitar {project.slug === "alwen" ? "alwen.com.mx" : "deamsys.com"} →
             </a>
           )}
         </div>
